@@ -1,7 +1,7 @@
 # Nuclei Studio NPK功能介绍与基本使用
 
 >
-> For Nuclei Studio 2021.09 ENG4
+> For >= Nuclei Studio 2021.09 ENG4
 >
 > 目前仍处于初步阶段，后续可能会根据使用情况以及反馈调整NPK方案中的部分规则。
 
