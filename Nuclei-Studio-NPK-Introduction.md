@@ -4,20 +4,22 @@
 > 目前仍处于初步阶段，后续可能会根据使用情况以及反馈调整NPK方案中的部分规则。
 
 
-Nuclei Studio NPK(Nuclei PacKage)功能是芯来科技研发推出的RISC-V嵌入式软件包解决方案, 采用此方案可以方便处理器和SoC子系统客户快速集成和发布软件解决方案到Nuclei Studio集成开发环境当中，并提供Project Wizard功能，方便开发者快速创建**Nuclei RISC-V C/C++ Project**.
-
+Nuclei Studio NPK(Nuclei PacKage)功能是芯来科技研发推出的RISC-V嵌入式软件包解决方案,
+采用此方案可以方便处理器和SoC子系统客户快速集成和发布软件解决方案到Nuclei Studio集成开发环境当中，
+并提供Project Wizard功能，方便开发者快速创建**Nuclei RISC-V C/C++ Project**.
 
 
 ## NPK介绍
 
 ### npk.yml
 
-NPK是一种采用Yaml语言描述的配置文件，文件名为`npk.yml`。该描述文件用于描述软件包内部的代码组织结构，依赖关系，编译链接选项以及可配置项。NPK主要有以下几种类型，如下：
+NPK是一种采用Yaml语言描述的配置文件，文件名为`npk.yml`。该描述文件用于描述软件包内部的代码组织结构，依赖关系，编译链接选项以及可配置项。
+NPK主要有以下几种类型，如下：
 
 * **csp**: **Core Support Package**, 例如NMSIS
 * **ssp**: **SoC Support Package**, 例如gd32vf103的SoC的支持包
 * **bsp**: **Board Support Package**，例如rvstar开发板板级支持的代码包
-* **osp**: **RTOS Support Package**， 例如各类RTOS支持包
+* **osp**: **RTOS Support Package**, 例如各类RTOS支持包
 * **app**: **Application Package**，例如各类上层应用
 * **mwp**: **Middleware Package**，各类第三方中间件，例如语音识别，算法库之类的
 * **sdk**: **Software Development Kit**，一组预设定好的软件开发包，一般情况下里面会包含了CSP, SSP, BSP, APP类型的包，OSP和MWP类型的包可选加入
@@ -28,195 +30,197 @@ NPK描述文件`npk.yml`一般如下所示（**目前仍是非常初始阶段，
 
 ~~~yaml
 ## Package Base Information
-name: your_package_name					# <MUST> 组件包名称ID，不要有空格，符合C语言命名规范，英文名称，唯一名称ID，用于dependency管理
-										# name命名规则：唯一性，全英文，不支持特殊字符
-										# csp类型package: csp-xxxx
-										# ssp类型package: ssp-xxxx
-										# bsp类型package: bsp-xxxx
-										# osp类型package: osp-xxxx
-										# app类型package: app-xxxx
-										# mwp类型package: mwp-xxxx
-										# sdk类型package: sdk-xxxx
-description: Describe this package 		# <MUST> 一句话描述清楚包的主要特性与功能, English only, 20字符以内
-version: 1.2.3							# <OPTIONAL> 可选，如不填，默认为空，采用SEMVER2.0版本号管理，只能数字打头, 例如1.2.3
-										# <MUST> 针对sdk类型的package必须包含一个version tag
-type: ssp							    # <MUST> 包类型， 可选类型有csp, ssp, bsp, osp, app, mwp, sdk
+name: your_package_name                 # <MUST> 组件包名称ID，不要有空格，符合C语言命名规范，英文名称，唯一名称ID，用于dependency管理
+                                        # name命名规则：唯一性，全英文，不支持特殊字符
+                                        # csp类型package: csp-xxxx
+                                        # ssp类型package: ssp-xxxx
+                                        # bsp类型package: bsp-xxxx
+                                        # osp类型package: osp-xxxx
+                                        # app类型package: app-xxxx
+                                        # mwp类型package: mwp-xxxx
+                                        # sdk类型package: sdk-xxxx
+description: Describe this package      # <MUST> 一句话描述清楚包的主要特性与功能, English only, 20字符以内
+version: 1.2.3                          # <OPTIONAL> 可选，如不填，默认为空，采用SEMVER2.0版本号管理，只能数字打头, 例如1.2.3
+                                        # <MUST> 针对sdk类型的package必须包含一个version tag
+type: ssp                               # <MUST> 包类型, 可选类型有csp, ssp, bsp, osp, app, mwp, sdk
 category: baremetal application         # <OPTIONAL> 包分类，按照上面的包类型进行二次分类，主要是针对mwp进行分类
-keywords:								# <MUST> 包关键字，主要用于索引与搜索
+keywords:                               # <MUST> 包关键字，主要用于索引与搜索
   - baremetal
-license: Apache-2.0						# <OPTIONAL> 对应包代码所用的许可证，可选列表 GPL, GPLv2, MIT, Apache License v2, BSD等
-owner: nuclei							# <MUST>	组件包的拥有者，Dependencies查找匹配时需要用到
-contributors:							# <OPTIONAL> 组件包的代码贡献者列表
-	- author_name, author_email
-homepage:								# <OPTIONAL> 组件包的主页, 如果有的话，必须是链接
+license: Apache-2.0                     # <OPTIONAL> 对应包代码所用的许可证，可选列表 GPL, GPLv2, MIT, Apache License v2, BSD等
+owner: nuclei                           # <MUST>    组件包的拥有者，Dependencies查找匹配时需要用到
+contributors:                           # <OPTIONAL> 组件包的代码贡献者列表
+    - author_name, author_email
+homepage:                               # <OPTIONAL> 组件包的主页, 如果有的话，必须是链接
 
 ## Package Information
-packinfo:								# <MUST> Only for bsp/ssp type, optional for other types 用于描述更详细的软件包的一些信息
-  core_vendor: Nuclei					# <MUST> only for ssp, 处理器内核的供应商英文名称，如果是基于芯来的处理器内核，这里填写Nuclei
-  vendor: Nuclei						# <MUST> For ssp/bsp, <OPTIONAL> for others
-  										# For ssp, SoC或者芯片的供应商英文名称，填写对应的厂商的名称，例如 GigaDevice
-  										# For bsp, 表示板子的提供商英文名称
-  										# For others, OPTIONAL, 表示该package提供商
-  name: demosoc							# <MUST> 这里name和package name作用不一样, 用来显示具体的SoC或者Board名称
-  										# For ssp, 表示本组件包中SoC的具体英文名称，可以是一个系列名称，例如GD32VF103
-  										# For bsp, 板子的名称
-  										# For others, 表示该package显示名称，中英文均可，不写的话，默认使用根字段name
-  doc:									# <OPTIONAL>, 不填的话，这里为空，不做展示
-    website:         					# <OPTIONAL>, Package对应的网站或者访问用问斩
-    sch: 								# <OPTIONAL> only for bsp, 表示板子的电路图
-    datasheet: 							# <OPTIONAL>, package datasheet 本地地址或者是网址
-    usermanual: 						# <OPTIONAL>, Package User Manual
-    extra:								# <OPTIONAL>, 额外的一些资料，列表形式(URI + DESCRIPTION)
-      - uri: 							# <OPTIONAL>, file path or web link
-        description:					# <MUST> when uri is defined, description for file
+packinfo:                               # <MUST> Only for bsp/ssp type, optional for other types 用于描述更详细的软件包的一些信息
+  core_vendor: Nuclei                   # <MUST> only for ssp, 处理器内核的供应商英文名称，如果是基于芯来的处理器内核，这里填写Nuclei
+  vendor: Nuclei                        # <MUST> For ssp/bsp, <OPTIONAL> for others
+                                        # For ssp, SoC或者芯片的供应商英文名称，填写对应的厂商的名称，例如 GigaDevice
+                                        # For bsp, 表示板子的提供商英文名称
+                                        # For others, OPTIONAL, 表示该package提供商
+  name: demosoc                         # <MUST> 这里name和package name作用不一样, 用来显示具体的SoC或者Board名称
+                                        # For ssp, 表示本组件包中SoC的具体英文名称，可以是一个系列名称，例如GD32VF103
+                                        # For bsp, 板子的名称
+                                        # For others, 表示该package显示名称，中英文均可，不写的话，默认使用根字段name
+  doc:                                  # <OPTIONAL>, 不填的话，这里为空，不做展示
+    website:                            # <OPTIONAL>, Package对应的网站或者访问用问斩
+    sch:                                # <OPTIONAL> only for bsp, 表示板子的电路图
+    datasheet:                          # <OPTIONAL>, package datasheet 本地地址或者是网址
+    usermanual:                         # <OPTIONAL>, Package User Manual
+    extra:                              # <OPTIONAL>, 额外的一些资料，列表形式(URI + DESCRIPTION)
+      - uri:                            # <OPTIONAL>, file path or web link
+        description:                    # <MUST> when uri is defined, description for file
 
 
 ## Package Dependency
-dependencies:							# <OPTIONAL> 列出依赖的组件包列表 匹配方式 owner/name:version
-  - name: csp-nsdk_nmsis				# <MUST> 如果依赖存在的话，这个name必须定义
-    owner: nuclei # <OPTIONAL> if not defined, it will use the owner definiton above. 用于依赖特定所有者的package， owner/name:version， 最终查找的包按照这样来找的
-  	version: 1.0.2 					    # <OPTIONAL> when defined empty, use default as version number #    并且会自动查找当前路径下所有的npk.yml文件，并作为完整软件包中一部分
+dependencies:                           # <OPTIONAL> 列出依赖的组件包列表 匹配方式 owner/name:version
+  - name: csp-nsdk_nmsis                # <MUST> 如果依赖存在的话，这个name必须定义
+    owner: nuclei                       # <OPTIONAL> if not defined, it will use the owner definiton above.
+                                        # 用于依赖特定所有者的package, owner/name:version, 最终查找的包按照这样来找的
+      version: 1.0.2                    # <OPTIONAL> when defined empty, use default as version number
+                                        # 并且会自动查找当前路径下所有的npk.yml文件，并作为完整软件包中一部分
 
 ## Package Configurations
-configuration:							# <OPTIONAL> 关于包配置的一些选项，用于Project Wizard创建以及内部参数设置
-										# 其中sdk类型暂不支持configuration参数定义
-										# configuration定义的配置可以互相覆盖
-										# 覆盖规则为 app > mwp  > osp > bsp > ssp > csp
-  nuclei_core:							# <OPTIONAL> 一个配置选项，类型为choice
-    default: n307fd						# <MUST> 如果这个配置定义了，针对choice类型，默认值选择必须是choices里面列举的
-    type: choice						# <MUST> 配置类型，可选有choice, list, checkbox, multicheckbox，text
-    global: true						# <OPTIONAL> 可选为true或者false，默认为true
-    description: Nuclei RISC-V Core	# <MUST> 该配置项的描述，20字以内
-    choices:							# <MUST> 当配置项type == choice时
-      - name: n201						# <MUST> item中必须包含name和description
-        arch: rv32iac					# <OPTIONAL> 仅用于表示RISC-V CORE中的ARCH信息，不建议随意使用
-        abi: ilp32						# <OPTIONAL> 仅用于表示RISC-V CORE中的ABI信息，不建议随意使用
-        info:							# <OPTIONAL> 用于自定义key-value数据的访问，例如 ${nuclei_core.info.key1} 返回的是 value1
-            - name: key1				  # <MUST> key in pair with value, 字符串类型，不包含任意空格
-              value: value1               # <MUST> value in pair with key，字符串类型
-            - name: key2				  # <MUST>
-              value: value2				  # <MUST>
-        description: N201 Core(ARCH=rv32iac, ABI=ilp32)	# <MUST> 描述这个item具体含义
-        								# 除了name, description之外，可能会定义其他items, 名称不定
-        								# 例如在这里就定义了 arch和abi
-      - name: n201e						# 另一个item
+configuration:                          # <OPTIONAL> 关于包配置的一些选项，用于Project Wizard创建以及内部参数设置
+                                        # 其中sdk类型暂不支持configuration参数定义
+                                        # configuration定义的配置可以互相覆盖
+                                        # 覆盖规则为 app > mwp  > osp > bsp > ssp > csp
+  nuclei_core:                          # <OPTIONAL> 一个配置选项，类型为choice
+    default: n307fd                     # <MUST> 如果这个配置定义了，针对choice类型，默认值选择必须是choices里面列举的
+    type: choice                        # <MUST> 配置类型，可选有choice, list, checkbox, multicheckbox，text
+    global: true                        # <OPTIONAL> 可选为true或者false，默认为true
+    description: Nuclei RISC-V Core     # <MUST> 该配置项的描述，20字以内
+    choices:                            # <MUST> 当配置项type == choice时
+      - name: n201                      # <MUST> item中必须包含name和description
+        arch: rv32iac                   # <OPTIONAL> 仅用于表示RISC-V CORE中的ARCH信息，不建议随意使用
+        abi: ilp32                      # <OPTIONAL> 仅用于表示RISC-V CORE中的ABI信息，不建议随意使用
+        info:                           # <OPTIONAL> 用于自定义key-value数据的访问，例如 ${nuclei_core.info.key1} 返回的是 value1
+            - name: key1                # <MUST> key in pair with value, 字符串类型，不包含任意空格
+              value: value1             # <MUST> value in pair with key，字符串类型
+            - name: key2                # <MUST>
+              value: value2             # <MUST>
+        description: N201 Core(ARCH=rv32iac, ABI=ilp32)    # <MUST> 描述这个item具体含义
+                                        # 除了name, description之外，可能会定义其他items, 名称不定
+                                        # 例如在这里就定义了 arch和abi
+      - name: n201e                     # 另一个item
         arch: rv32eac
         abi: ilp32e
         description: N201E Core(ARCH=rv32eac, ABI=ilp32e)
-  extra_flags:							# <OPTIONAL> 一个配置选项, 当前这个为text类型
-    value: 								# <MUST>, 仅接受英文字符串
-    description: Extra compiler flags	# <MUST> 该配置项的描述，30字以内
-  dsp_present:							# <OPTIONAL> 一个配置选项, 当前这个为checkbox类型
-    default: 0							# <MUST>, 默认为0，可选0或者1
-    type: checkbox						# <MUST>, 配置类型，当前为checkbox
-    global: true						# <OPTIONAL> 可选为true或者false，默认为true
+  extra_flags:                          # <OPTIONAL> 一个配置选项, 当前这个为text类型
+    value:                              # <MUST>, 仅接受英文字符串
+    description: Extra compiler flags   # <MUST> 该配置项的描述，30字以内
+  dsp_present:                          # <OPTIONAL> 一个配置选项, 当前这个为checkbox类型
+    default: 0                          # <MUST>, 默认为0，可选0或者1
+    type: checkbox                      # <MUST>, 配置类型，当前为checkbox
+    global: true                        # <OPTIONAL> 可选为true或者false，默认为true
     description: P-Extension(DSP) Present # <MUST> 该配置项的描述，30字以内
-  libraries:							# <OPTIONAL> 一个配置选项，当前这个为multicheckbox类型
-    default: [dsp, nn]					# <MUST> 默认值, 为choices里面的组合
-    type: multicheckbox					# <MUST>, 配置类型，当前为multicheckbox
-    global: true						# <OPTIONAL> 可选为true或者false，默认为true
-    description: Libraries Used			# <MUST> 该配置项的描述，30字以内
-    choices:							# <MUST> 当配置项type == multicheckbox时
-      - name: dsp						# <MUST> item中必须包含name和description
-        description: DSP Library		# <MUST> 描述这个item具体含义
-        								# 除了name, description之外，可能会定义其他items, 名称不定
+  libraries:                            # <OPTIONAL> 一个配置选项，当前这个为multicheckbox类型
+    default: [dsp, nn]                  # <MUST> 默认值, 为choices里面的组合
+    type: multicheckbox                 # <MUST>, 配置类型，当前为multicheckbox
+    global: true                        # <OPTIONAL> 可选为true或者false，默认为true
+    description: Libraries Used         # <MUST> 该配置项的描述，30字以内
+    choices:                            # <MUST> 当配置项type == multicheckbox时
+      - name: dsp                       # <MUST> item中必须包含name和description
+        description: DSP Library        # <MUST> 描述这个item具体含义
+                                        # 除了name, description之外，可能会定义其他items, 名称不定
       - name: nn
         description: NN Library
       - name: ai
         description: AI Library
 
 ## Source Code Management
-codemanage:								# <MUST> 这个为必选项
-  installdir: demosoc					# <MUST> 希望代码安装的目录名称，仅限英文，满足C语言命名格式
-  copyfiles:							# <MUST>待拷贝的文件或者文件夹，这里是指所有的目录或者文件
-    - path: ["Source/", "Include/", "demosoc.svd"]		# <MUST>待拷贝的文件或者文件夹的路径列表
+codemanage:                             # <MUST> 这个为必选项
+  installdir: demosoc                   # <MUST> 希望代码安装的目录名称，仅限英文，满足C语言命名格式
+  copyfiles:                            # <MUST>待拷贝的文件或者文件夹，这里是指所有的目录或者文件
+    - path: ["Source/", "Include/", "demosoc.svd"]  # <MUST>待拷贝的文件或者文件夹的路径列表
     - path: ["DSP_Source", "DSP_Include"]
-      condition: $( ${dsp_present} == 1 )		# <OPTIONAL> 这里的if 是一个固定的标识符，如果出现则表示要做判定，判定的方式如下
-      							# 如dsp_present是在configuration里面定义的，根据wizard或者其他package选定而定
-  incdirs:								# <OPTIONAL> 需要加入头文件目录列表
-    - path: ["Include/"]				# <OPTIONAL> 需要加入头文件的目录
-  libdirs:								# <OPTIONAL> 可选的lib库所在目录
-  	- path:
-  ldlibs:								# <OPTIONAL> 可选的需要链接的库
-  	- libs:
+      condition: $( ${dsp_present} == 1 )  # <OPTIONAL> 这里的if 是一个固定的标识符，如果出现则表示要做判定，判定的方式如下
+                                           # 如dsp_present是在configuration里面定义的，根据wizard或者其他package选定而定
+  incdirs:                              # <OPTIONAL> 需要加入头文件目录列表
+    - path: ["Include/"]                # <OPTIONAL> 需要加入头文件的目录
+  libdirs:                              # <OPTIONAL> 可选的lib库所在目录
+      - path:
+  ldlibs:                               # <OPTIONAL> 可选的需要链接的库
+      - libs:
 
 ## Set Configuration for other packages
-setconfig:								# <OPTIONAL> 这个用于设置其他Package的选项
-# 以下选项是覆盖关系，规则app > mwp  > osp > bsp > ssp > csp
+setconfig:                              # <OPTIONAL> 这个用于设置其他Package的选项
+                                        # 以下选项是覆盖关系，规则app > mwp  > osp > bsp > ssp > csp
   - config: nmsislibarch
-    value : ${nuclei_core.arch}p # <OPTIONAL> 直接设置Configuration里面的选项
-    condition: $( ${dsp_present} == 1 )			# <OPTIONAL> 根据这里dsp_present来判断是否设置nmsislibarch值
+    value : ${nuclei_core.arch}p        # <OPTIONAL> 直接设置Configuration里面的选项
+    condition: $( ${dsp_present} == 1 ) # <OPTIONAL> 根据这里dsp_present来判断是否设置nmsislibarch值
   - config: nmsislibarch
     value: ${nuclei_core.arch}
     condition: $( ${dsp_present} == 0 )
 
 ## Build Configuration
-buildconfig:							# <OPTIONAL> 编译选项的配置
-										# 目前编译选项会将package中定义的所有的拼接在一起或者覆盖
-										# 以下选项是覆盖方式，app > mwp  > osp > bsp > ssp > csp
-										# type是一个特殊字段，用于标识特定的编译器, 目前支持gcc
-										# cross_prefix, prebuild_steps, postbuild_steps, description
-										# 其余选项是拼接的
-  - type: gcc						    # <OPTIONAL> 目前只有gcc，预留其他接口
+buildconfig:                            # <OPTIONAL> 编译选项的配置
+                                        # 目前编译选项会将package中定义的所有的拼接在一起或者覆盖
+                                        # 以下选项是覆盖方式，app > mwp  > osp > bsp > ssp > csp
+                                        # type是一个特殊字段，用于标识特定的编译器, 目前支持gcc
+                                        # cross_prefix, prebuild_steps, postbuild_steps, description
+                                        # 其余选项是拼接的
+  - type: gcc                           # <OPTIONAL> 目前只有gcc，预留其他接口
     description: Nuclei GNU Toolchain   # <MUST> For ssp
-  	cross_prefix: riscv-nuclei-elf-		# <OPTIONAL> 如果不写或者留空，就自动按照系统里面提供的工具链来定
-    common_flags: 						# <OPTIONAL> 通用的编译选项，将会添加到cflags, asmflags, cxxflags上
+      cross_prefix: riscv-nuclei-elf-   # <OPTIONAL> 如果不写或者留空，就自动按照系统里面提供的工具链来定
+    common_flags:                       # <OPTIONAL> 通用的编译选项，将会添加到cflags, asmflags, cxxflags上
       - flags: -g -fno-common -ffunction-sections -fdata-sections
       - flags: -march=${nuclei_core.arch} -mabi=${nuclei_core.abi} -mcmodel=medany
-    ldflags:							# <OPTIONAL> 链接选项列表，留空表示没有任何选项
+    ldflags:                            # <OPTIONAL> 链接选项列表，留空表示没有任何选项
       - flags: -nostartfiles --specs=nosys.specs
       - flags: --specs=nano.specs
         condition: $(${newlib} != "normal")
       - flags: -u _printf_float
         condition: $(${newlib} != "nano_with_printfloat")
       - flags: -u _isatty -u _write -u _sbrk -u _read -u _close -u _fstat -u _lseek
-    linkscript:							# <MUST> 链接脚本的定义，必须在bsp/ssp中定义
+    linkscript:                         # <MUST> 链接脚本的定义，必须在bsp/ssp中定义
       - script: "Source/GCC/gcc_demosoc_${download}.ld"
-      	condition: $(check pattern)			# <OPTIONAL> 进行条件判断
-	cflags:								# <OPTIONAL> C编译选项，留空表示没有任何选项
-    asmflags:							# <OPTIONAL> ASM编译选项，留空表示没有任何选项
-    cxxflags:							# <OPTIONAL> CXX编译选项，留空表示没有任何选项
-    common_defines:						# <OPTIONAL> 通用的宏定义
+          condition: $(check pattern)   # <OPTIONAL> 进行条件判断
+    cflags:                             # <OPTIONAL> C编译选项，留空表示没有任何选项
+    asmflags:                           # <OPTIONAL> ASM编译选项，留空表示没有任何选项
+    cxxflags:                           # <OPTIONAL> CXX编译选项，留空表示没有任何选项
+    common_defines:                     # <OPTIONAL> 通用的宏定义
       - defines: __RISCV_FEATURE_DSP=1
         condition: $(${dsp_present} == 1)
       - defines: DOWNLOAD_MODE_STRING=\"flashxip\"
-    cdefines:							# <OPTIONAL> C的宏定义
-    asmdefines:							# <OPTIONAL> ASM的宏定义
-    cxxdefines:							# <OPTIONAL> CXX的宏定义
-    prebuild_steps:						# <OPTIONAL> 编译前执行的命令
-      command:						# <OPTIONAL> 执行的命令行
-      description:					# <OPTIONAL> 执行的命令的描述
-    postbuild_steps: 					# <OPTIONAL> 编译完成后执行的命令
-      command:						# <OPTIONAL> 执行的命令行
-      description:					# <OPTIONAL> 执行的命令的描述
+    cdefines:                           # <OPTIONAL> C的宏定义
+    asmdefines:                         # <OPTIONAL> ASM的宏定义
+    cxxdefines:                         # <OPTIONAL> CXX的宏定义
+    prebuild_steps:                     # <OPTIONAL> 编译前执行的命令
+      command:                          # <OPTIONAL> 执行的命令行
+      description:                      # <OPTIONAL> 执行的命令的描述
+    postbuild_steps:                    # <OPTIONAL> 编译完成后执行的命令
+      command:                          # <OPTIONAL> 执行的命令行
+      description:                      # <OPTIONAL> 执行的命令的描述
 
 ## Debug Configuration
-debugconfig:							# <MUST> For bsp type, optional for app/ssp type
+debugconfig:                            # <MUST> For bsp type, optional for app/ssp type
 # 目前Debug选项会将package中定义的所有的拼接在一起或者覆盖
 # type是一个特殊的字段，用于描述特定的调试器，目前支持openocd, qemu
 # 以下字段是覆盖关系：app > mwp  > osp > bsp > ssp > csp
 # description, svd
 # configs字段下面的key, value是合并关系，如果对应的key存在就覆盖，覆盖规则同上，如果不存在就合并
-  - type: openocd   # <MUST> 选择的工具
-    description: Nuclei OpenOCD # <MUST> For bsp type
-    svd: gd32vf103.svd  # <OPTIONAL> 可选的SVD文件
+  - type: openocd                       # <MUST> 选择的工具
+    description: Nuclei OpenOCD         # <MUST> For bsp type
+    svd: gd32vf103.svd                  # <OPTIONAL> 可选的SVD文件
     configs:
-      - key: config  # openocd配置文件
+      - key: config                     # openocd配置文件
         value: "openocd_gd32vf103.cfg"
 
-  - type: qemu			# 仅支持demosoc，其余SoC不适用
+  - type: qemu                          # 仅支持demosoc，其余SoC不适用
     description: Nuclei QEMU
     svd:
     configs:
-       - key: nuclei_core   # Nuclei RISC-V Core
+       - key: nuclei_core               # Nuclei RISC-V Core
          value: ${nuclei_core}
-       - key: download_mode  # Download mode
+       - key: download_mode             # Download mode
          value: ${download_mode}
-       - key: riscv_arch    # RISCV ARCH
+       - key: riscv_arch                # RISCV ARCH
          value: ${nuclei_core.arch}
-       - key: riscv_abi     # RISCV ABI
+       - key: riscv_abi                 # RISCV ABI
          value: ${nuclei_core.abi}
-       - key: machine   # QEMU Machine
+       - key: machine                   # QEMU Machine
          value: gd32vf103_rvstar
 ~~~
 
@@ -268,7 +272,7 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 # 如果是我们的子系统客户，在最新的提供出去的SDK中则会提供初步可用的ssp和bsp的npk.yml描述文件，客户后续需要需要再发布，只需要修改里面一些关于SoC和板级的描述信息即可
 ./SoC/demosoc/Common/npk.yml                          # ssp类型
 ./SoC/demosoc/Board/nuclei_fpga_eval/npk.yml          # bsp类型
-./SoC/gd32vf103/Common/npk.yml  		      # ssp类型
+./SoC/gd32vf103/Common/npk.yml                        # ssp类型
 ./SoC/gd32vf103/Board/gd32vf103c_longan_nano/npk.yml  # bsp类型
 ./SoC/gd32vf103/Board/gd32vf103c_t_display/npk.yml    # bsp类型
 ./SoC/gd32vf103/Board/gd32vf103v_eval/npk.yml         # bsp类型
@@ -297,14 +301,14 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 |       `-- openocd_gt25nv.cfg # openocd配置文件
 |-- Common # SSP支持包
 |   |-- Include
-|   |   |-- xxxx.h  # 省略了其他外设头文件
+|   |   |-- xxxx.h   # 省略了其他外设头文件
 |   |   |-- gt25nv.h # <Device>.h # 必须提供这个文件
 |   |   |-- nuclei_sdk_soc.h # 必须提供这个文件
-|   |   `-- system_gt25nv.h # system_<Device.h>
+|   |   `-- system_gt25nv.h  # system_<Device.h>
 |   |-- Source
 |   |   |-- Drivers # 驱动目录
-|   |   |-- GCC # 中断和异常的处理代码
-|   |   |-- Stubs # libc桩函数
+|   |   |-- GCC     # 中断和异常的处理代码
+|   |   |-- Stubs   # libc桩函数
 |   |   |-- gt25nv_common.c # 一些common用到的函数
 |   |   `-- system_gt25nv.c # system_<Device>.c
 |   |-- gt25nv.svd # gt25nv的SVD描述文件，方便在IDE中查看寄存器
@@ -335,14 +339,14 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
     - nuclei
   license: Apache-2.0 # 按需修改
   homepage: https://your_website.link # 必须修改为对应SoC产品的官方网站
-  
+
   packinfo:
     core_vendor: Nuclei # 不要修改
-    vendor: GreenTech # 必须修改为对应的公司名称，不要包含任何空格
-    name: GT25NV SoC # 必须修改，修改为SoC的名称，且控制在20字符内
+    vendor: GreenTech   # 必须修改为对应的公司名称，不要包含任何空格
+    name: GT25NV SoC    # 必须修改，修改为SoC的名称，且控制在20字符内
     doc: # 必须修改，下面链接修改为对应的网站或者文件(pdf)相对路径
-      website: https://your_website.link # Website
-      datasheet: https://your_datasheet.link # SoC datasheet
+      website: https://your_website.link       # Website
+      datasheet: https://your_datasheet.link   # SoC datasheet
       usermanual: https://your_usermanual.link # User Manual
       extra:
         - uri: # file path or web link
@@ -355,12 +359,12 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
   ## Package Dependency
   dependencies:
     - name: csp-nsdk_nmsis # 必须保留，这里需要依赖 nuclei/csp-nsdk_nmsis这个npk
-      version:	# 可以不填，默认会使用Nuclei SDK中安装的最新的版本, 
-      			# 如果对版本有特殊要求，可以填写，目前这一块处理还没有做的很完善
+      version:      # 可以不填，默认会使用Nuclei SDK中安装的最新的版本,
+                    # 如果对版本有特殊要求，可以填写，目前这一块处理还没有做的很完善
       owner: nuclei # 必须填写，这里所依赖的包的owner是nuclei, 如不填写，则默认和该npk owner一致
     - name: sdk-nuclei_sdk
-    	version: 	# 如上version
-    	owner: nuclei # 必须填写，这里所依赖的包的owner是nuclei, 如不填写，则默认和该npk owner一致
+        version:    # 如上version
+        owner: nuclei # 必须填写，这里所依赖的包的owner是nuclei, 如不填写，则默认和该npk owner一致
   ~~~
 
 * [Package Configurations](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Common/npk.yml#L30-L162)部分
@@ -403,8 +407,8 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
   ## Source Code Management
   codemanage:
     installdir: gt25nv # 必须修改，这里修改为和SoC包中名称一致
-    copyfiles: # 需要拷贝的文件或者文件夹列表，相对路径，相对于该ssp的npk.yml的路径
-    			 # 如果不需要拷贝目录下所有文件用于编译，请自行控制路径
+    copyfiles:         # 需要拷贝的文件或者文件夹列表，相对路径，相对于该ssp的npk.yml的路径
+                       # 如果不需要拷贝目录下所有文件用于编译，请自行控制路径
       - path: ["Source/", "Include/", "gt25nv.svd"]
     incdirs: # 需要用到的头文件相对路径
       - path: ["Include/"]
@@ -415,7 +419,7 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
   ~~~yaml
   ## Set Configuration for other packages
   setconfig: # 如果configuration部分存在nuclei_core和dsp_present这两个变量, 请保持不变
-  		   # 如果dsp_present不存在，则只需要列举一个nmsislibarch设置即可，同时去掉condition行
+             # 如果dsp_present不存在，则只需要列举一个nmsislibarch设置即可，同时去掉condition行
     - config: nmsislibarch # 这里的nmsislibarch是csp-nsdk_nmsis提供的configuration变量
       value: ${nuclei_core.arch}p
       condition: $( ${dsp_present} == 1 )
@@ -444,22 +448,22 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
       description: Nuclei GNU Toolchain # 保持不变
       cross_prefix: riscv-nuclei-elf- # 保持不变
       common_flags: # flags need to be combined together across all packages
-      			  # 通用链接选项
-      			  # 如果没有特殊的编译选项需要统一设置的，可以保持不变
+                    # 通用链接选项
+                    # 如果没有特殊的编译选项需要统一设置的，可以保持不变
         - flags: -g -fno-common -ffunction-sections -fdata-sections
         - flags: -march=${nuclei_core.arch} -mabi=${nuclei_core.abi} -mcmodel=medany
-      ldflags: # 链接选项, 建议如下保持不变， 需要注意newlibsel变量前面进行了定义
+      ldflags: # 链接选项, 建议如下保持不变, 需要注意newlibsel变量前面进行了定义
         - flags: -lstdc++ -nostartfiles --specs=nosys.specs
         - flags: --specs=nano.specs
           condition: $( ${newlibsel} != "normal" )
         - flags: -u _printf_float
-          condition: $( ${newlibsel} != "nano_with_printfloat" )
+          condition: $( ${newlibsel} == "nano_with_printfloat" )
         - flags: -u _isatty -u _write -u _sbrk -u _read -u _close -u _fstat -u _lseek
       cflags: # C编译相关的选项
       asmflags: # ASM编译相关的选项
       cxxflags: # C++编译相关的选项
       common_defines: # 通用的宏定义，不需要补上-D, Nuclei Studio会自动补全
-      				# 如果dsp_present configuration存在建议保持不变
+                      # 如果dsp_present configuration存在建议保持不变
         - defines: __RISCV_FEATURE_DSP=1
           condition: $( ${dsp_present} == 1 )
       # 下面选项是设置Nuclei Studio工程选项里面的C/C++ Build -> Settings -> Build Steps
@@ -491,7 +495,7 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
     - nuclei
   license: Apache-2.0 # 按需修改
   homepage: https://yourboard.homepage # 必须修改，修改为对应开发板的官网
-  
+
   packinfo:
     vendor: GreenTech # 必须修改，这里修改为开发板的提供商名称，不要有空格，注意大小写
     name: GreenTech GT25NV DevKit # 必须修改为开发板的名称，控制在20字符以内
@@ -541,7 +545,7 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
     installdir: gt25nv_devkit # 必须修改，建议和SoC目录中名称保持一致
     copyfiles: # 必须修改，设置待拷贝的文件或者文件夹
       - path: ["Source/", "Include/", "openocd_gt25nv.cfg"]
-    incdirs: # 必须修改，设置需要加入头文件的路径
+    incdirs:   # 必须修改，设置需要加入头文件的路径
       - path: ["Include/"]
   ~~~
 
@@ -559,10 +563,10 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
   debugconfig:
     - type: openocd # 保持不变
       description: Nuclei OpenOCD # 保持不变
-      configs: # 这里是按照Key-Value形式提供的
+      configs:      # 这里是按照Key-Value形式提供的
         - key: config # 必须提供，且不可修改为其他内容
           value: "openocd_gt25nv.cfg" # 必须修改，且必须提供，用于表示openocd配置文件的路径
-          							# 这里的路径填写相对于该npk.yml的相对路径即可
+                                      # 这里的路径填写相对于该npk.yml的相对路径即可
   ~~~
 
 * [Build Configuration](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml#L86-L96)部分
@@ -585,7 +589,8 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 
 在构建了上面提到的`ssp`和`bsp`后，可以将整个`SoC/gt25nv`目录打包成zip包即可导入到IDE中，前提是必须先导入Nuclei SDK的package。
 
-如果是我们子系统的客户，NPK功能发布以后提供的SDK里面就带上了`npk.yml`文件，可以直接把SDK直接打包成zip，导入到IDE中即可，但是如果IDE中已经导入了nuclei sdk package，则会提示是否覆盖的信息，点覆盖即可。
+如果是我们子系统的客户，NPK功能发布以后提供的SDK里面就带上了`npk.yml`文件，可以直接把SDK直接打包成zip，
+导入到IDE中即可，但是如果IDE中已经导入了nuclei sdk package，则会提示是否覆盖的信息，点覆盖即可。
 
 ### 完全自己创建的SDK场景
 
@@ -599,9 +604,11 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 
 ## 如何在Nuclei Studio中使用NPK
 
-假设你是我们的评估客户或者gd32vf103用户，需要使用到nuclei sdk中提供的demosoc或者g32vf103支持包，则请下载最新的`0.3.3`以及后续版本的代码zip包，参见 https://github.com/Nuclei-Software/nuclei-sdk/releases/
+假设你是我们的评估客户或者gd32vf103用户，需要使用到nuclei sdk中提供的demosoc或者g32vf103支持包，
+则请下载最新的`0.3.3`以及后续版本的代码zip包，参见 https://github.com/Nuclei-Software/nuclei-sdk/releases/
 
-下载zip包完毕后，假设文件名为 `nuclei-sdk-0.3.3.zip`, 打开我们Nuclei Studio 2021.09版本后，在菜单栏选择 `RV-Tools -> SDK Manage`，在弹出的窗体中进行包的导入，请不要导入非NPK类型的包。
+下载zip包完毕后，假设文件名为 `nuclei-sdk-0.3.3.zip`, 打开我们Nuclei Studio 2021.09版本后
+在菜单栏选择 `RV-Tools -> SDK Manage`，在弹出的窗体中进行包的导入，请不要导入非NPK类型的包。
 
 ![](https://files.catbox.moe/jn8a4d.png)
 
@@ -615,7 +622,8 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 ![](https://files.catbox.moe/wbficd.png)
 
 
-输入Project Name，选择对应的示例工程后，选择其他的选项，即可创建好对应的示例工程，工程的创建全部是按照前面`npk`文件中描述的信息，进行对应的创建。如下图所示：
+输入Project Name，选择对应的示例工程后，选择其他的选项，即可创建好对应的示例工程，工程的创建全部是按照前面`npk`文件中描述的信息，
+进行对应的创建。如下图所示：
 
 ![](https://files.catbox.moe/alu9rv.png)
 
