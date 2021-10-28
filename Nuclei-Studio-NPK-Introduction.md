@@ -13,8 +13,8 @@ Nuclei Studio NPK(Nuclei PacKage)功能是芯来科技研发推出的RISC-V嵌�
 
 ### npk.yml
 
-NPK是一种采用Yaml语言描述的配置文件，文件名为`npk.yml`。该描述文件用于描述软件包内部的代码组织结构，依赖关系，编译链接选项以及可配置项。
-NPK主要有以下几种类型，如下：
+NPK是一种采用Yaml语言描述的配置文件，文件名为`npk.yml`。该描述文件用于描述软件包内部的代码组织
+结构，依赖关系，编译链接选项以及可配置项。NPK主要有以下几种类型，如下：
 
 * **csp**: **Core Support Package**, 例如NMSIS
 * **ssp**: **SoC Support Package**, 例如gd32vf103的SoC的支持包
@@ -22,15 +22,16 @@ NPK主要有以下几种类型，如下：
 * **osp**: **RTOS Support Package**, 例如各类RTOS支持包
 * **app**: **Application Package**，例如各类上层应用
 * **mwp**: **Middleware Package**，各类第三方中间件，例如语音识别，算法库之类的
-* **sdk**: **Software Development Kit**，一组预设定好的软件开发包，一般情况下里面会包含了CSP, SSP, BSP, APP类型的包，OSP和MWP类型的包可选加入
-
+* **sdk**: **Software Development Kit**，一组预设定好的软件开发包，一般情况下里面会包含了
+  CSP, SSP, BSP, APP类型的包，OSP和MWP类型的包可选加入
 
 
 NPK描述文件`npk.yml`一般如下所示（**目前仍是非常初始阶段，后期描述可能会变更，请注意**）：
 
 ~~~yaml
 ## Package Base Information
-name: your_package_name                 # <MUST> 组件包名称ID，不要有空格，符合C语言命名规范，英文名称，唯一名称ID，用于dependency管理
+name: your_package_name                 # <MUST> 组件包名称ID，不要有空格，符合C语言命名规范，英文名称，
+                                        # 唯一名称ID，用于dependency管理
                                         # name命名规则：唯一性，全英文，不支持特殊字符
                                         # csp类型package: csp-xxxx
                                         # ssp类型package: ssp-xxxx
@@ -40,21 +41,25 @@ name: your_package_name                 # <MUST> 组件包名称ID，不要有�
                                         # mwp类型package: mwp-xxxx
                                         # sdk类型package: sdk-xxxx
 description: Describe this package      # <MUST> 一句话描述清楚包的主要特性与功能, English only, 20字符以内
-version: 1.2.3                          # <OPTIONAL> 可选，如不填，默认为空，采用SEMVER2.0版本号管理，只能数字打头, 例如1.2.3
+version: 1.2.3                          # <OPTIONAL> 可选，如不填，默认为空，采用SEMVER2.0版本号管理，
+                                        # 只能数字打头, 例如1.2.3
                                         # <MUST> 针对sdk类型的package必须包含一个version tag
 type: ssp                               # <MUST> 包类型, 可选类型有csp, ssp, bsp, osp, app, mwp, sdk
 category: baremetal application         # <OPTIONAL> 包分类，按照上面的包类型进行二次分类，主要是针对mwp进行分类
 keywords:                               # <MUST> 包关键字，主要用于索引与搜索
   - baremetal
-license: Apache-2.0                     # <OPTIONAL> 对应包代码所用的许可证，可选列表 GPL, GPLv2, MIT, Apache License v2, BSD等
+license: Apache-2.0                     # <OPTIONAL> 对应包代码所用的许可证
+                                        # 可选列表 GPL, GPLv2, MIT, Apache License v2, BSD等
 owner: nuclei                           # <MUST>    组件包的拥有者，Dependencies查找匹配时需要用到
 contributors:                           # <OPTIONAL> 组件包的代码贡献者列表
     - author_name, author_email
 homepage:                               # <OPTIONAL> 组件包的主页, 如果有的话，必须是链接
 
 ## Package Information
-packinfo:                               # <MUST> Only for bsp/ssp type, optional for other types 用于描述更详细的软件包的一些信息
-  core_vendor: Nuclei                   # <MUST> only for ssp, 处理器内核的供应商英文名称，如果是基于芯来的处理器内核，这里填写Nuclei
+packinfo:                               # <MUST> Only for bsp/ssp type, optional for other types
+                                        # 用于描述更详细的软件包的一些信息
+  core_vendor: Nuclei                   # <MUST> only for ssp, 处理器内核的供应商英文名称，
+                                        # 如果是基于芯来的处理器内核，这里填写Nuclei
   vendor: Nuclei                        # <MUST> For ssp/bsp, <OPTIONAL> for others
                                         # For ssp, SoC或者芯片的供应商英文名称，填写对应的厂商的名称，例如 GigaDevice
                                         # For bsp, 表示板子的提供商英文名称
@@ -95,7 +100,8 @@ configuration:                          # <OPTIONAL> 关于包配置的一些选
       - name: n201                      # <MUST> item中必须包含name和description
         arch: rv32iac                   # <OPTIONAL> 仅用于表示RISC-V CORE中的ARCH信息，不建议随意使用
         abi: ilp32                      # <OPTIONAL> 仅用于表示RISC-V CORE中的ABI信息，不建议随意使用
-        info:                           # <OPTIONAL> 用于自定义key-value数据的访问，例如 ${nuclei_core.info.key1} 返回的是 value1
+        info:                           # <OPTIONAL> 用于自定义key-value数据的访问
+                                        # 例如 ${nuclei_core.info.key1} 返回的是 value1
             - name: key1                # <MUST> key in pair with value, 字符串类型，不包含任意空格
               value: value1             # <MUST> value in pair with key，字符串类型
             - name: key2                # <MUST>
@@ -269,7 +275,8 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 # 以下是分别是demosoc和gd32vf103的ssp和bsp类型的npk
 # 在ssp和bsp类型的npk中提供的描述信息会比较多，请仔细查阅使用
 # 如果采用Nuclei SDK的框架移植了SoC，则只需要参考这两个提供的示例npk来创建自己的npk文件
-# 如果是我们的子系统客户，在最新的提供出去的SDK中则会提供初步可用的ssp和bsp的npk.yml描述文件，客户后续需要需要再发布，只需要修改里面一些关于SoC和板级的描述信息即可
+# 如果是我们的子系统客户，在最新的提供出去的SDK中则会提供初步可用的ssp和bsp的npk.yml描述文件，
+# 客户后续需要需要再发布，只需要修改里面一些关于SoC和板级的描述信息即可
 ./SoC/demosoc/Common/npk.yml                          # ssp类型
 ./SoC/demosoc/Board/nuclei_fpga_eval/npk.yml          # bsp类型
 ./SoC/gd32vf103/Common/npk.yml                        # ssp类型
@@ -283,13 +290,16 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 
 ### 采用Nuclei SDK框架的场景
 
-如果处理器或者子系统客户采用了Nuclei SDK的框架来开发自己的SDK，则相对会比较容易一些。只需要参考demosoc或者gd32vf103的支持包中的npk.yml描述文件来编写自己的描述文件即可。
+如果处理器或者子系统客户采用了Nuclei SDK的框架来开发自己的SDK，则相对会比较容易一些。
+只需要参考demosoc或者gd32vf103的支持包中的npk.yml描述文件来编写自己的描述文件即可。
 
 > 关于如何适配Nuclei SDK，参见 https://doc.nucleisys.com/nuclei_sdk/contribute.html#port-your-nuclei-soc-into-nuclei-sdk
 
 **下面进行举例说明：**
 
-假设你的公司名称为`GreenTech`, 你的SoC名称为 `gt25nv`, 适配的开发板为`gt25nv_devkit`, 采用了我们的`n309`处理器(rv32imafdc)配置, 并且配置了`dsp`特性，并且提供了`ilm`, `flash`,`flashxip`三种下载方式。并且你之前的SoC代码目录组织结构如下：
+假设你的公司名称为`GreenTech`, 你的SoC名称为 `gt25nv`, 适配的开发板为`gt25nv_devkit`,
+采用了我们的`n309`处理器(rv32imafdc)配置, 并且配置了`dsp`特性，
+并且提供了`ilm`, `flash`,`flashxip`三种下载方式。并且你之前的SoC代码目录组织结构如下：
 
 ~~~shell
 <Nuclei-SDK>/SoC/gt25nv/ # 这里SoC下面创建了目录名为gt25nv的目录
@@ -328,7 +338,8 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 
   ~~~yaml
   ## Package Base Information
-  name: ssp-nsdk_gtn25nv  # 必须修改，并且不要和其他package重名，如果是适配nuclei sdk框架，建议命令规则为 `ssp-nsdk_yoursoc`, 对于该示例，则建议命名为`ssp-nsdk-gt25nv`
+  name: ssp-nsdk_gtn25nv  # 必须修改，并且不要和其他package重名，如果是适配nuclei sdk框架，
+                          # 建议命令规则为 `ssp-nsdk_yoursoc`, 对于该示例，则建议命名为`ssp-nsdk-gt25nv`
   owner: greentech # 必须修改，修改为公司名称，请不要有任何空格, 注意大小写
   version: 1.0.0 # 建议定义一个版本号，采用SEMVER2.0规则，纯数字
   description: GreenTech GT25NV SoC Support Package # 必须修改为对应的npk描述信息，控制在25字符内
@@ -587,7 +598,8 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 
 
 
-在构建了上面提到的`ssp`和`bsp`后，可以将整个`SoC/gt25nv`目录打包成zip包即可导入到IDE中，前提是必须先导入Nuclei SDK的package。
+在构建了上面提到的`ssp`和`bsp`后，可以将整个`SoC/gt25nv`目录打包成zip包即可导入到IDE中，
+前提是必须先导入Nuclei SDK的package。
 
 如果是我们子系统的客户，NPK功能发布以后提供的SDK里面就带上了`npk.yml`文件，可以直接把SDK直接打包成zip，
 导入到IDE中即可，但是如果IDE中已经导入了nuclei sdk package，则会提示是否覆盖的信息，点覆盖即可。
@@ -598,7 +610,8 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 
 需要注意的是，这里npk.yml中的`name`字段内容需要保持唯一性，请仔细确认检查。
 
-其中`sdk`文件只能有一个，`ssp`,`bsp`和`app`可以有若干，如果不想拆分很细，可以将`csp`部分和`ssp`整合在一起，而`osp`和`mwp`可以和`ssp`或者`bsp`整合在一起。
+其中`sdk`文件只能有一个，`ssp`,`bsp`和`app`可以有若干，如果不想拆分很细，
+可以将`csp`部分和`ssp`整合在一起，而`osp`和`mwp`可以和`ssp`或者`bsp`整合在一起。
 
 如果整个SDK构建完毕后，只需要将整个SDK打包成zip文件，然后即可导入到IDE中使用，也可以创建基于该SDK的示例app。
 
@@ -615,15 +628,16 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 * 如果有自己适配好的SoC包和SoC的Examples，则只需要将自己的SoC包和Examples一起打包成zip，导入进来即可
 * 如果是SoC子系统客户，直接可以把完整的SDK打包，导入即可使用
 
-在导入完毕后，点击`File -> New -> New Nuclei RISC-V C/C++ Project`后会弹出如下窗体，选择对应的SoC和开发板即可进入下一个页面选择可以创建的示例工程。
+在导入完毕后，点击`File -> New -> New Nuclei RISC-V C/C++ Project`后会弹出如下窗体，
+选择对应的SoC和开发板即可进入下一个页面选择可以创建的示例工程。
 
 ![](https://files.catbox.moe/1i6m74.png)
 
 ![](https://files.catbox.moe/wbficd.png)
 
 
-输入Project Name，选择对应的示例工程后，选择其他的选项，即可创建好对应的示例工程，工程的创建全部是按照前面`npk`文件中描述的信息，
-进行对应的创建。如下图所示：
+输入Project Name，选择对应的示例工程后，选择其他的选项，即可创建好对应的示例工程，
+工程的创建全部是按照前面`npk`文件中描述的信息，进行对应的创建。如下图所示：
 
 ![](https://files.catbox.moe/alu9rv.png)
 
