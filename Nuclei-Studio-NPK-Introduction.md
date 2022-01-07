@@ -3,11 +3,15 @@
 >
 > 目前仍处于初步阶段，后续可能会根据使用情况以及反馈调整NPK方案中的部分规则。
 
-
 Nuclei Studio NPK(Nuclei PacKage)功能是芯来科技研发推出的RISC-V嵌入式软件包解决方案,
 采用此方案可以方便处理器和SoC子系统客户快速集成和发布软件解决方案到Nuclei Studio集成开发环境当中，
 并提供Project Wizard功能，方便开发者快速创建**Nuclei RISC-V C/C++ Project**.
 
+## 更新日志
+
+| 更新日期 | 更新说明 |
+| -------- | ------- |
+| 2022.1.7 | 描述不同的软件包在创建工程时安装位置 |
 
 ## NPK介绍
 
@@ -138,6 +142,14 @@ configuration:                          # <OPTIONAL> 关于包配置的一些选
 ## Source Code Management
 codemanage:                             # <MUST> 这个为必选项
   installdir: demosoc                   # <MUST> 希望代码安装的目录名称，仅限英文，满足C语言命名格式
+  # - 针对sdk类型的package,会被安装到<sdk_installdir>, 如果installdir未定义，默认为SDK，
+  #   如果没有任何sdk类型的package被引用，sdk_installdir也被默认设置为SDK
+  # - 针对csp类型的package,会被安装到<sdk_installdir>/<csp_installdir>目录下，TBD
+  # - 针对ssp类型的package,会被安装到<sdk_installdir>/SoC/<ssp_installdir>/Common下面
+  # - 针对bsp类型的package,会被安装到<sdk_installdir>/SoC/<ssp_installdir>/Board/<bsp_installdir>下面，如果不依赖于任何ssp类型，则安装到<sdk_installdir>/BSP/<bsp_installdir>
+  # - 针对osp类型的package,会被安装到<sdk_installdir>/OS/<osp_installdir>下面
+  # - 针对app类型的package,会被安装到<app_installdir>/目录下， 如果installdir未定义，默认为application
+  # - 针对mwp类型的package,会被安装到<sdk_installdir>/Components/<mwp_installdir>目录下
   copyfiles:                            # <MUST>待拷贝的文件或者文件夹，这里是指所有的目录或者文件
     - path: ["Source/", "Include/", "demosoc.svd"]  # <MUST>待拷贝的文件或者文件夹的路径列表
     - path: ["DSP_Source", "DSP_Include"]
