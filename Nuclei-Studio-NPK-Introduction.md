@@ -12,6 +12,7 @@ Nuclei Studio NPK(Nuclei PacKage)功能是芯来科技研发推出的RISC-V嵌�
 | 更新日期 | 更新说明 |
 | -------- | ------- |
 | 2022.1.7 | 描述不同的软件包在创建工程时安装位置 |
+| 2022.1.21 | choice类型的configuration增加了cmodel和tune的key, 仅推荐定义CORE选项的时候使用, Nuclei SDK 0.3.5 release使用上这个feature, 该npk更新依赖于Nuclei Studio 2022.01版本支持 |
 
 ## NPK介绍
 
@@ -104,6 +105,11 @@ configuration:                          # <OPTIONAL> 关于包配置的一些选
       - name: n201                      # <MUST> item中必须包含name和description
         arch: rv32iac                   # <OPTIONAL> 仅用于表示RISC-V CORE中的ARCH信息，不建议随意使用
         abi: ilp32                      # <OPTIONAL> 仅用于表示RISC-V CORE中的ABI信息，不建议随意使用
+        tune:                           # <OPTIONAL> 仅用于表示RISC-V CORE中的TUNE信息，不建议随意使用, 
+                                        # 可选参数有 nuclei-200-series, nuclei-300-series, nuclei-600-series, nuclei-600-series
+                                        # 或者为空
+        cmodel:                         # <OPTIONAL> 仅用于表示RISC-V CORE中的CMODEL信息，不建议随意使用,
+                                        # 可选参数有 medany/medlow, 其中RV64只能用medany
         info:                           # <OPTIONAL> 用于自定义key-value数据的访问
                                         # 例如 ${nuclei_core.info.key1} 返回的是 value1
             - name: key1                # <MUST> key in pair with value, 字符串类型，不包含任意空格
