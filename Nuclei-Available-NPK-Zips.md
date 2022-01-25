@@ -9,5 +9,5 @@ Here is an known list of Nuclei NPK zip packages:
 
 
 
-1. **nuclei_sdk npk zip**: https://github.com/Nuclei-Software/nuclei-sdk/archive/refs/heads/master.zip
-2. **hbird_sdk npk zip**: https://github.com/riscv-mcu/hbird-sdk/archive/refs/heads/master.zip
+1. **nuclei_sdk npk zip**: https://github.com/Nuclei-Software/nuclei-sdk/releases/tag/0.3.5
+2. **hbird_sdk npk zip**: https://github.com/riscv-mcu/hbird-sdk/releases/tag/0.1.3
