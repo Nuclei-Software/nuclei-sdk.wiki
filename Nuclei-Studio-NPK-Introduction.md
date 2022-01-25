@@ -264,7 +264,7 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 
 ## NPK in Nuclei SDK
 
-目前Nuclei SDK已经采用NPK的方式对Nuclei SDK进行了支持，参见 [nuclei sdk latest commits](https://github.com/Nuclei-Software/nuclei-sdk/commits/master).
+目前Nuclei SDK已经采用NPK的方式对Nuclei SDK进行了支持，参见 [nuclei sdk latest commits](https://github.com/Nuclei-Software/nuclei-sdk/commits/develop).
 
 如下是Nuclei SDK中的NPK文件列表：
 
