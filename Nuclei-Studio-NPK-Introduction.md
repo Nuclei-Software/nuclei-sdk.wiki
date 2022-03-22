@@ -1,5 +1,5 @@
 >
-> For >= [Nuclei Studio 2022.01](https://nucleisys.com/download.php#tools)
+> For >= [Nuclei Studio 2022.02](https://nucleisys.com/download.php#tools)
 >
 > 目前仍处于初步阶段，后续可能会根据使用情况以及反馈调整NPK方案中的部分规则。
 
