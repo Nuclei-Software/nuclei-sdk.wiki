@@ -11,5 +11,6 @@ Here is an known list of Nuclei NPK zip packages:
 
 Please download assets(in zip) in sdk release page below:
 
-1. **nuclei_sdk npk zip**: https://github.com/Nuclei-Software/nuclei-sdk/releases/tag/0.3.6
+1. **nuclei_sdk npk zip**: https://github.com/Nuclei-Software/nuclei-sdk/releases/tag/0.3.7
+   > 采用 0.3.7版本的SDK请使用最新的2022.04版本的Nuclei SDK
 2. **hbird_sdk npk zip**: https://github.com/riscv-mcu/hbird-sdk/releases/tag/0.1.3
