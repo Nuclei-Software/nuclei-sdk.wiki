@@ -1,5 +1,5 @@
 >
-> For >= [Nuclei Studio 2022.01](https://nucleisys.com/download.php#tools)
+> For >= [Nuclei Studio 2022.04](https://nucleisys.com/download.php#tools)
 >
 > 目前仍处于初步阶段，后续可能会根据使用情况以及反馈调整NPK方案中的部分规则。
 
@@ -7,12 +7,17 @@ Nuclei Studio NPK(Nuclei PacKage)功能是芯来科技研发推出的RISC-V嵌�
 采用此方案可以方便处理器和SoC子系统客户快速集成和发布软件解决方案到Nuclei Studio集成开发环境当中，
 并提供Project Wizard功能，方便开发者快速创建**Nuclei RISC-V C/C++ Project**.
 
+## Nuclei Studio版本日志
+
+- 2022.04版本即将于2022.04.01发布，支持在线软件包托管服务，以及NPK Wizard向导，方便快捷创建软件包。
+
 ## 更新日志
 
 | 更新日期 | 更新说明 |
 | -------- | ------- |
 | 2022.1.7 | 描述不同的软件包在创建工程时安装位置 |
 | 2022.1.21 | choice类型的configuration增加了cmodel和tune的key, 仅推荐定义CORE选项的时候使用, Nuclei SDK 0.3.5 release使用上这个feature, 该npk更新依赖于Nuclei Studio 2022.01版本支持 |
+| 2022.3.31 | 在debug configuration字段增加launch和executable变量，方便用户重命名，增加Bundle Package类型, 这些新特性需要在 2022.04版本的IDE中支持 |
 
 ## NPK介绍
 
@@ -29,7 +34,7 @@ NPK是一种采用Yaml语言描述的配置文件，文件名为`npk.yml`。该�
 * **mwp**: **Middleware Package**，各类第三方中间件，例如语音识别，算法库之类的
 * **sdk**: **Software Development Kit**，一组预设定好的软件开发包，一般情况下里面会包含了
   CSP, SSP, BSP, APP类型的包，OSP和MWP类型的包可选加入
-
+* **bdp**: Bundle Package, 一组package，目前仅对app有效
 
 NPK描述文件`npk.yml`一般如下所示（**目前仍是非常初始阶段，后期描述可能会变更，请注意**）：
 
@@ -226,6 +231,8 @@ debugconfig:                            # <MUST> For bsp type, optional for app/
 # description, svd
 # configs字段下面的key, value是合并关系，如果对应的key存在就覆盖，覆盖规则同上，如果不存在就合并
   - type: openocd                       # <MUST> 选择的工具
+    executable: openocd_proxy # <OPTIONAL> 修改executable的路径, 默认就是原来的名称不修改
+    launch: cmlink   # <OPTIONAL> 默认为debug, 如果加了launch，就改为对应的launch_type名称
     description: Nuclei OpenOCD         # <MUST> For bsp type
     svd: gd32vf103.svd                  # <OPTIONAL> 可选的SVD文件
     configs:
@@ -261,6 +268,8 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 3. 该类型的包不允许存在多个该类型的npk文件
 4. 如果是`sdk`类型的包，则必须包含至少一个`ssp`和依赖于该`ssp`的`bsp`文件，以及至少一个`app`类型的文件，允许存在其他类型的包
 5. 如果是其他类型的包，则里面包含的其他npk，必须显式依赖于该包
+6. `bdp`类型仅能与`app`类型共存，如果存在`bdp`类型，则`1 bdp + n * app`是合法的且`n > 1`
+7. `bdp`类型仅用于描述包的类型，方便批量导入一组app软件包, 并且导入的时候检查出包依赖不满足，仅做提示，但不影响导入。
 
 ## NPK in Nuclei SDK
 
@@ -315,9 +324,13 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 
 **下面进行举例说明：**
 
+这里以Nuclei SDK 0.3.7版本为例进行举例说明。
+
 假设你的公司名称为`GreenTech`, 你的SoC名称为 `gt25nv`, 适配的开发板为`gt25nv_devkit`,
 采用了我们的`n309`处理器(rv32imafdc)配置, 并且配置了`dsp`特性，
-并且提供了`ilm`, `flash`,`flashxip`三种下载方式。并且你之前的SoC代码目录组织结构如下：
+并且提供了`ilm`, `flash`,`flashxip`三种下载方式。
+
+并且你之前的SoC代码目录组织结构如下：
 
 ~~~shell
 <Nuclei-SDK>/SoC/gt25nv/ # 这里SoC下面创建了目录名为gt25nv的目录
@@ -348,11 +361,11 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 
 #### 适配ssp的npk.yml
 
-请参考 [SoC/demosoc/Common/npk.yml](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Common/npk.yml)
+请参考 [SoC/demosoc/Common/npk.yml](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Common/npk.yml)
 
 **主要需要修改以下字段：**
 
-* [Package Base Information](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Common/npk.yml#L2-L23) 部分
+* [Package Base Information](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Common/npk.yml#L1-L23) 部分
 
   ~~~yaml
   ## Package Base Information
@@ -382,7 +395,7 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
           description: # description
   ~~~
 
-* [Package Dependencies](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Common/npk.yml#L25-L28) 部分
+* [Package Dependencies](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Common/npk.yml#L25-L28) 部分
 
   ~~~yaml
   ## Package Dependency
@@ -396,7 +409,7 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
         owner: nuclei # 必须填写，这里所依赖的包的owner是nuclei, 如不填写，则默认和该npk owner一致
   ~~~
 
-* [Package Configurations](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Common/npk.yml#L30-L162)部分
+* [Package Configurations](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Common/npk.yml#L30-L263)部分
 
   ~~~yaml
   ## Package Configurations
@@ -410,27 +423,52 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
         - name: n309 # 这里采用的是n309的core，修改为n307
           arch: rv32imafdc # arch修改为rv32imafdc
           abi: ilp32d # abi修改为 ilp32d
+          tune: nuclei-300-series # 不同系列的tune选项，这里选择300系列
+          cmodel: medlow # 32位建议medlow, 64位建议medany
           description: N309 Core(ARCH=rv32imafdc, ABI=ilp32d) # 描述信息对应修改
-    dsp_present: # 必须保留，由于配置的处理包含了DSP特性，这里需要提供一个配置项
-      default_value: 0 # 默认为不开启，这里可以按需修改, 支持0或者1
-      type: checkbox # 保持不变
-      global: true # 保持不变
-      description: P-Extension(DSP) Present # 保持不变  # 建议控制在15字符内
-    newlibsel: # 建议保留，用来进行不同版本的newlibc的选择
-      default_value: nano
-      type: choice
+    nuclei_archext:  # 必须保留，由于配置的处理包含了DSP特性，这里需要提供一个配置项
+      default_value: [p] # 默认选中DSP特性，也就是P扩展
+      type: multicheckbox
       global: true
-      description: Newlib Selection
+      description: Nuclei ARCH Extensions
       choices:
-        - name: normal
-          description: Normal Newlib
-        - name: nano_with_printfloat
-          description: Newlib Nano with print float support
-        - name: nano
-          description: Newlib Nano
+        - name: b
+          description: Bitmanip Extension
+        - name: p
+          description: Packed SIMD Extension
+        - name: v
+          description: Vector Extension
+    stdclib: # 建议保留, 用来选择不同版本的C库
+        default_value: newlib_nano
+        type: choice
+        global: true
+        description: Standard C Library
+        choices:
+        - name: newlib_full
+            description: newlib with full feature
+        - name: newlib_fast
+            description: newlib nano with printf/scanf float
+        - name: newlib_small
+            description: newlib nano with printf float
+        - name: newlib_nano
+            description: newlib nano without printf/scanf float
+        - name: libncrt_fast
+            description: nuclei c runtime library, optimized for speed
+        - name: libncrt_balanced
+            description: nuclei c runtime library, balanced, full feature
+        - name: libncrt_small
+            description: nuclei c runtime library, optimized for size, full feature
+        - name: libncrt_nano
+            description: nuclei c runtime library, optimized for size, no float support
+        - name: libncrt_pico
+            description: nuclei c runtime library, optimized for size, no long/long long support
+        - name: nostd
+            description: no std c library will be used, and don't search the standard system directories for header files
+        - name: nospec
+            description: no std c library will be used, not pass any --specs options
   ~~~
 
-* [Source Code Management](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Common/npk.yml#L164-L170)部分
+* [Source Code Management](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Common/npk.yml#L265-L275)部分
 
   ~~~yaml
   ## Source Code Management
@@ -438,26 +476,25 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
     installdir: gt25nv # 必须修改，这里修改为和SoC包中名称一致
     copyfiles:         # 需要拷贝的文件或者文件夹列表，相对路径，相对于该ssp的npk.yml的路径
                        # 如果不需要拷贝目录下所有文件用于编译，请自行控制路径
-      - path: ["Source/", "Include/", "gt25nv.svd"]
+      - path: ["Source/*.c", "Source/Drivers/*.c", "Source/GCC/", "Include/", "gt25nv.svd"]
+      - path: ["Source/Stubs/newlib"]
+        condition: $( startswith(${stdclib}, "newlib") )
+      - path: ["Source/Stubs/libncrt"]
+        condition: $( startswith(${stdclib}, "libncrt") )
     incdirs: # 需要用到的头文件相对路径
       - path: ["Include/"]
   ~~~
 
-* [Set Configuration](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Common/npk.yml#L172-L179)部分
+* [Set Configuration](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Common/npk.yml#L277-L280)部分
 
   ~~~yaml
   ## Set Configuration for other packages
-  setconfig: # 如果configuration部分存在nuclei_core和dsp_present这两个变量, 请保持不变
-             # 如果dsp_present不存在，则只需要列举一个nmsislibarch设置即可，同时去掉condition行
-    - config: nmsislibarch # 这里的nmsislibarch是csp-nsdk_nmsis提供的configuration变量
-      value: ${nuclei_core.arch}p
-      condition: $( ${dsp_present} == 1 )
+  setconfig:
     - config: nmsislibarch
-      value: ${nuclei_core.arch}
-      condition: $( ${dsp_present} == 0 )
+      value: ${nuclei_core.arch}$(join(${nuclei_archext},''))  # 根据arch和选中的扩展来选择对应的nmsis里面算法库
   ~~~
 
-* [Debug Configuration](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Common/npk.yml#L181) 部分
+* [Debug Configuration](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Common/npk.yml#L282-L294) 部分
 
   ~~~yaml
   ## Debug Configuration for this SoC
@@ -465,10 +502,13 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
     - type: openocd # 保持不变
       description: Nuclei OpenOCD # 保持不变
       svd: gt25nv.svd # 修改为对应的svd文件，如果不存在，则留空
+    - type: jlink # 如果支持Jlink则可以带上
+      description: Segger Jlink
+      svd: gt25nv.svd
   # 由于目前QEMU仅支持Nuclei DemoSoC和GD32VF103，所以请不要适用qemu字段
   ~~~
 
-* [Build Configuration](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Common/npk.yml#L191-L217) 部分
+* [Build Configuration](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Common/npk.yml#L296-L338) 部分
 
   ~~~yaml
   ## Build Configuration
@@ -480,21 +520,37 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
                     # 通用链接选项
                     # 如果没有特殊的编译选项需要统一设置的，可以保持不变
         - flags: -g -fno-common -ffunction-sections -fdata-sections
-        - flags: -march=${nuclei_core.arch} -mabi=${nuclei_core.abi} -mcmodel=medany
-      ldflags: # 链接选项, 建议如下保持不变, 需要注意newlibsel变量前面进行了定义
-        - flags: -lstdc++ -nostartfiles --specs=nosys.specs
-        - flags: --specs=nano.specs
-          condition: $( ${newlibsel} != "normal" )
-        - flags: -u _printf_float
-          condition: $( ${newlibsel} == "nano_with_printfloat" )
+        - flags: -march=${nuclei_core.arch}$(join(${nuclei_archext},'')) -mabi=${nuclei_core.abi}
+        - flags: -mtune=${nuclei_core.tune}
+          condition: $( ${nuclei_core.tune} != "" )
+        - flags: -mcmodel=${nuclei_core.cmodel}
+        # 根据configuration字段的stdclib的选择，选择不同的C Library配置
+        - flags: --specs=nosys.specs
+          condition: $( ${stdclib} == "newlib_full" )
+        - flags: --specs=nano.specs --specs=nosys.specs -u _printf_float -u _scanf_float
+          condition: $( ${stdclib} == "newlib_fast" )
+        - flags: --specs=nano.specs --specs=nosys.specs -u _printf_float
+          condition: $( ${stdclib} == "newlib_small" )
+        - flags: --specs=nano.specs --specs=nosys.specs
+          condition: $( ${stdclib} == "newlib_nano" )
+        - flags: --specs=${stdclib}.specs
+          condition: $( startswith(${stdclib}, "libncrt") )
+        - flags: -nostdinc
+          condition: $( ${stdclib} == "nostd" )
+        - flags:
+          condition: $( ${stdclib} == "nospec" )
+      ldflags: # 链接选项, 建议如下保持不变
+        - flags: -nostartfiles
+        - flags: -lstdc++
+          condition: $( startswith(${stdclib}, "newlib") )
+        - flags: -Wl,--gc-sections -Wl,--check-sections
         - flags: -u _isatty -u _write -u _sbrk -u _read -u _close -u _fstat -u _lseek
+          condition: $( startswith(${stdclib}, "newlib") )
       cflags: # C编译相关的选项
       asmflags: # ASM编译相关的选项
       cxxflags: # C++编译相关的选项
       common_defines: # 通用的宏定义，不需要补上-D, Nuclei Studio会自动补全
-                      # 如果dsp_present configuration存在建议保持不变
-        - defines: __RISCV_FEATURE_DSP=1
-          condition: $( ${dsp_present} == 1 )
+        - defines:
       # 下面选项是设置Nuclei Studio工程选项里面的C/C++ Build -> Settings -> Build Steps
       prebuild_steps: # could be override by app/bsp type
         command:
@@ -506,11 +562,11 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 
 #### 适配bsp部分的npk.yml
 
-请参考 [SoC/demosoc/Board/nuclei_fpga_eval/npk.yml](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml)
+请参考 [SoC/demosoc/Board/nuclei_fpga_eval/npk.yml](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml)
 
 **主要修改以下字段：**
 
-* [Package Base Information](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml#L1-L28)部分
+* [Package Base Information](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml#L1-L28)部分
 
   ~~~yaml
   ## Package Base Information
@@ -537,7 +593,7 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
           description: your description # description
   ~~~
 
-* [Package Dependency](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml#L30-L33) 部分
+* [Package Dependency](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml#L30-L33) 部分
 
   ~~~yaml
   ## Package Dependency
@@ -547,7 +603,7 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
       owner: #如不填写，则默认和该npk owner一致, 因为这里依赖的就是本npk相同的owner，因此可以不填
   ~~~
 
-* [Package Configuration](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml#L35-L50) 部分
+* [Package Configuration](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml#L35-L50) 部分
 
   ~~~yaml
   ## Package Configurations
@@ -566,7 +622,7 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
           description: FLASHXIP download mode, program will to be download into flash and run directly in Flash
   ~~~
 
-* [Source Code Management](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml#L52-L58) 部分
+* [Source Code Management](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml#L52-L58) 部分
 
   ~~~yaml
   ## Source Code Management
@@ -578,14 +634,14 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
       - path: ["Include/"]
   ~~~
 
-* [Set Configuration](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml#L60-L61) 部分
+* [Set Configuration](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml#L60-L61) 部分
 
   ~~~yaml
   ## Set Configuration for other packages
   setconfig: # 如果没有特殊需要设置其他package中定义的configuration则不需要定义该字段
   ~~~
 
-* [Debug Configuration](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml#L63-L83) 部分
+* [Debug Configuration](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml#L63-L97) 部分
 
   ~~~yaml
   ## Debug Configuration for this board
@@ -596,9 +652,21 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
         - key: config # 必须提供，且不可修改为其他内容
           value: "openocd_gt25nv.cfg" # 必须修改，且必须提供，用于表示openocd配置文件的路径
                                       # 这里的路径填写相对于该npk.yml的相对路径即可
+    # 假设支持JLink, 这里就写上对应的JLink的配置
+    - type: jlink
+      description: Segger Jlink
+      configs:
+         - key: device_name
+           value: # if leave empty, it will try riscv_arch conversion, otherwise it will directly using this value
+         - key: riscv_arch
+           value: ${nuclei_core.arch} # arch to device name conversion happened in IDE, eg. rv32imac -> N305
+         - key: interface
+           value: jtag # jtag or cjtag
+         - key: speed
+           value: auto  # auto, adaptive, fixed value(KHz) such as 1000
   ~~~
 
-* [Build Configuration](https://github.com/Nuclei-Software/nuclei-sdk/blob/master/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml#L86-L96)部分
+* [Build Configuration](https://github.com/Nuclei-Software/nuclei-sdk/blob/0.3.7/SoC/demosoc/Board/nuclei_fpga_eval/npk.yml#L99-L110)部分
 
   ~~~yaml
   buildconfig:
@@ -615,9 +683,11 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
   ~~~
 
 
-
 在构建了上面提到的`ssp`和`bsp`后，可以将整个`SoC/gt25nv`目录打包成zip包即可导入到IDE中，
-前提是必须先导入Nuclei SDK的package。
+前提是必须先导入Nuclei SDK对应版本的package。 
+
+如果测试稳定，没有问题也可以给[rvmcu社区贡献软件包](https://www.rvmcu.com/nucleistudio-developer.html)，
+这样的话，开发者就可以直接通过IDE上在线下载软件包使用。
 
 如果是我们子系统的客户，NPK功能发布以后提供的SDK里面就带上了`npk.yml`文件，可以直接把SDK直接打包成zip，
 导入到IDE中即可，但是如果IDE中已经导入了nuclei sdk package，则会提示是否覆盖的信息，点覆盖即可。
@@ -636,9 +706,9 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 ## 如何在Nuclei Studio中使用NPK
 
 假设你是我们的评估客户或者gd32vf103用户，需要使用到nuclei sdk中提供的demosoc或者g32vf103支持包，
-则请下载最新的`0.3.3`以及后续版本的代码zip包，参见 https://github.com/Nuclei-Software/nuclei-sdk/releases/
+则请下载最新的`0.3.7`以及后续版本的代码zip包，参见 https://github.com/Nuclei-Software/nuclei-sdk/releases/
 
-下载zip包完毕后，假设文件名为 `nuclei-sdk-0.3.3.zip`, 打开我们Nuclei Studio 2021.09版本后
+下载zip包完毕后，假设文件名为 `nuclei-sdk-0.3.7.zip`, 打开我们Nuclei Studio 2022.04版本后
 在菜单栏选择 `RV-Tools -> SDK Manage`，在弹出的窗体中进行包的导入，请不要导入非NPK类型的包。
 
 ![](https://files.catbox.moe/jn8a4d.png)
