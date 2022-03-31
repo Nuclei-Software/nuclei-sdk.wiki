@@ -17,7 +17,8 @@ Nuclei Studio NPK(Nuclei PacKage)功能是芯来科技研发推出的RISC-V嵌�
 | -------- | ------- |
 | 2022.1.7 | 描述不同的软件包在创建工程时安装位置 |
 | 2022.1.21 | choice类型的configuration增加了cmodel和tune的key, 仅推荐定义CORE选项的时候使用, Nuclei SDK 0.3.5 release使用上这个feature, 该npk更新依赖于Nuclei Studio 2022.01版本支持 |
-| 2022.3.31 | 在debug configuration字段增加launch和executable变量，方便用户重命名，增加Bundle Package类型, 这些新特性需要在 2022.04版本的IDE中支持 |
+| 2022.3.31 | - 在debug configuration字段增加launch和executable变量，方便用户重命名生成的debug launch文件 |
+|           | - 增加Bundle Package类型, 这些新特性需要在 2022.04版本的IDE中支持 |
 
 ## NPK介绍
 
