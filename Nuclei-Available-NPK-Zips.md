@@ -8,7 +8,7 @@ Here is an known list of Nuclei NPK zip packages:
 > ![](https://files.catbox.moe/vg3iyv.png)
 
 
-From 2022.04 on, Nuclei Studio NPK packages can be downloaded from Nuclei Studio directly or from (Nuclei Studio NPK)[https://www.rvmcu.com/npk/]
+From Nuclei Studio 2022.04 on, Nuclei Studio NPK packages can be downloaded from Nuclei Studio directly or from [Nuclei Studio NPK](https://www.rvmcu.com/npk/)
 
 Please download assets(in zip) in sdk release page below:
 
