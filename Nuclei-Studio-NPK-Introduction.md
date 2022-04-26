@@ -9,7 +9,7 @@ Nuclei Studio NPK(Nuclei PacKage)功能是芯来科技研发推出的RISC-V嵌�
 
 ## Nuclei Studio版本日志
 
-- 2022.04版本即将于2022.04.01发布，支持在线软件包托管服务，以及[NPK Wizard向导](https://www.rvmcu.com/nucleistudio-userguide-id-27.html)，方便快捷创建软件包。
+- 2022.04版本即将于2022.04.01发布，支持[在线软件包托管服务](https://www.rvmcu.com/nucleistudio.html)，以及[NPK Wizard向导](https://www.rvmcu.com/nucleistudio-userguide-id-27.html)，方便快捷创建软件包。
 
 ## 更新日志
 
