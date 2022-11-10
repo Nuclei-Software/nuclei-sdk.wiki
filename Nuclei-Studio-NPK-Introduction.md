@@ -13,7 +13,7 @@ Nuclei Studio NPK(Nuclei PacKage)功能是芯来科技研发推出的RISC-V嵌�
 
 ## NPK方案的一些视频介绍
 
-- https://www.bilibili.com/video/BV1mV4y1W785/?p=5
+- [深嵌入式场景下的RISC-V软件开发框架](https://www.bilibili.com/video/BV1mV4y1W785/?p=5)
 
 ## 更新日志
 
