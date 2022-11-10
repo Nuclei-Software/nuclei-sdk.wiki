@@ -23,6 +23,7 @@ Nuclei Studio NPK(Nuclei PacKage)功能是芯来科技研发推出的RISC-V嵌�
 | 2022.1.21 | choice类型的configuration增加了cmodel和tune的key, 仅推荐定义CORE选项的时候使用, Nuclei SDK 0.3.5 release使用上这个feature, 该npk更新依赖于Nuclei Studio 2022.01版本支持 |
 | 2022.3.31 | - 在debug configuration字段增加launch和executable变量，方便用户重命名生成的debug launch文件 |
 |           | - 增加Bundle Package类型, 这些新特性需要在 2022.04版本的IDE中支持 |
+| 2022.8.31 | - 增加tool类型，需要2022.08版本的IDE中支持 |
 
 ## NPK介绍
 
@@ -40,6 +41,7 @@ NPK是一种采用Yaml语言描述的配置文件，文件名为`npk.yml`。该�
 * **sdk**: **Software Development Kit**，一组预设定好的软件开发包，一般情况下里面会包含了
   CSP, SSP, BSP, APP类型的包，OSP和MWP类型的包可选加入
 * **bdp**: Bundle Package, 一组package，目前仅对app有效
+* **tool**: Tool Package, 表示第三方工具，可以是Windows/Linux的工具，方便安装到IDE中集成使用
 
 NPK描述文件`npk.yml`一般如下所示（**目前仍是非常初始阶段，后期描述可能会变更，请注意**）：
 
@@ -258,6 +260,45 @@ debugconfig:                            # <MUST> For bsp type, optional for app/
          value: ${nuclei_core.abi}
        - key: machine                   # QEMU Machine
          value: gd32vf103_rvstar
+~~~
+
+针对 **tool**类型的**npk.yml**, 这是比较特殊的类型，文件格式如下所示
+
+~~~yaml
+name: tool-cmlink
+owner: XinShengTech
+# os 可以为如下名称
+## windows 代表windows 64位
+## linux 代表linux 64位
+## 后续可能会有其他版本，需要注意扩展性
+## 开发者可以上传相同名称的tool-cmlink，但是os不同的包
+## 用户在npk包下载的时候，根据当前环境下载合适环境的版本
+os: windows
+version: 1.0.0
+description: CM-IoT CM-Link Proxy Tool
+details: CM-IoT CM-Link Proxy Tool
+type: tool
+keywords:
+  - tool
+  - cmiot
+license: Apache-2.0
+homepage: 
+
+## IDE环境变量设置
+## 默认变量  tool-cmlink-1.0.0 与 tool-cmlink-1.0.0-rvprof_path
+## 额外需要定义变量: tool-cmlink 和 tool-cmlink-rvprof_path 这两个变量需要检查系统中是否已经定义，没有定义则直接定义
+##     有定义则按版本号规则进行版本号优先更新，并且定义一个 tool-cmlink-version变量 记录当前组件包在系统中安装的多版本的最高版本号。
+##     tool-cmlink 和 tool-cmlink-rvprof_path 也是最高版本号里面的变量
+## 每个包存在一个包路径，引用为npk名称-版本号，例如${tool-cmlink-1.0.0}， 
+## 其他变量的引用为npk名称-版本号-变量名，例如 ${tool-cmlink-1.0.0-rvprof_path}
+## tool-cmlink & tool-cmlink-rvprof_path 均是绝对路径
+environment:
+  - key: rvprof_path
+    # 这里的rvprof_path是绝对路径
+    value: bin/cmlink_gdbserver
+    description: proxy location
+    # 当变量的system值为true时，额外新增一个不带版本号的变量，取最高版本的该变量，例如${tool-cmlink-system_proxy}
+    system: true
 ~~~
 
 ### NPK软件包
@@ -741,3 +782,4 @@ Nuclei Studio支持导入包含`npk.yml`的NPK软件包，软件包目前以zip�
 ![](https://files.catbox.moe/vg3iyv.png)
 
 关于Nuclei Studio进一步的使用，请参见Nuclei Studio安装目录下的用户手册。
+
