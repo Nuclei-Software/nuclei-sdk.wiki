@@ -6,4 +6,4 @@
 
 ## Contribution via [pull request](https://github.com/Nuclei-Software/nuclei-sdk/pulls)
 
-## [关于Nuclei Studio NPK功能](Nuclei-Studio-NPK-Introduction)
+## [关于Nuclei Studio NPK功能](wiki/Nuclei-Studio-NPK-Introduction)
