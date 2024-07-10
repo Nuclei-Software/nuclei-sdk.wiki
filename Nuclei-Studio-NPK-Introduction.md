@@ -8,7 +8,7 @@ Nuclei Studio NPK(Nuclei PacKage)功能是芯来科技研发推出的RISC-V嵌�
 并提供Project Wizard功能，方便开发者快速创建**Nuclei RISC-V C/C++ Project**.
 
 ## Nuclei Studio版本日志
-
+- [2024.06](https://github.com/Nuclei-Software/nuclei-studio/releases/tag/2024.06) 版本正式发布，主要是修复了2023.10/2024.02版本中存在的若干问题，并且引入了Terapines ZCC工具链支持，完善Profiling/Coverage技术，DLink调试器支持
 - [2023.10](https://github.com/Nuclei-Software/nuclei-studio/releases/tag/2023.10)版本即将于2023.11.06发布，这个版本内建的GCC版本从gcc 10升级到gcc 13，同时编译器前缀 从 `riscv-nuclei-elf-` 改为 `riscv64-unknown-elf-`, 并且增加大量npk新的语法，以支持和适配多工具链和project wizard菜单优化，nuclei sdk 0.5.0将需要在 2023.10上使用。
 - 2022.04版本即将于2022.04.01发布，支持[在线软件包托管服务](https://www.rvmcu.com/nucleistudio.html)，以及[NPK Wizard向导](https://www.rvmcu.com/nucleistudio-userguide-id-27.html)，方便快捷创建软件包。
 
