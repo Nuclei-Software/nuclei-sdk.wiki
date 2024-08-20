@@ -12,6 +12,7 @@ Nuclei Studio NPK(Nuclei PacKage)功能是芯来科技研发推出的RISC-V嵌�
 - [2023.10](https://github.com/Nuclei-Software/nuclei-studio/releases/tag/2023.10)版本即将于2023.11.06发布，这个版本内建的GCC版本从gcc 10升级到gcc 13，同时编译器前缀 从 `riscv-nuclei-elf-` 改为 `riscv64-unknown-elf-`, 并且增加大量npk新的语法，以支持和适配多工具链和project wizard菜单优化，nuclei sdk 0.5.0将需要在 2023.10上使用。
 - 2022.04版本即将于2022.04.01发布，支持[在线软件包托管服务](https://www.rvmcu.com/nucleistudio.html)，以及[NPK Wizard向导](https://www.rvmcu.com/nucleistudio-userguide-id-27.html)，方便快捷创建软件包。
 - 开源了[NPK Checker](https://github.com/Nuclei-Software/npk-checker)用于NPK软件包的校验，欢迎使用 
+- 上线了 Nuclei Studio以及其他Nuclei Toolchain/Qemu/OpenOCD工具相关的文档，参见 https://doc.nucleisys.com/nuclei_tools/ide/index.html
 
 ## NPK方案的一些视频介绍
 
